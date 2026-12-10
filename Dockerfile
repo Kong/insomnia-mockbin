@@ -1,4 +1,4 @@
-FROM cgr.dev/chainguard/node:latest@sha256:44c5ac2029f7a9b61e1bd12fef9e33f6025d64ea17fa3ecf21a2056f11ac99ca
+FROM cgr.dev/chainguard/node:latest@sha256:9dc5ff4dd05c4b3ad436b0a921b13d957207bfd2aa23df1d6d601061e2ff738c
 
 ENV NODE_ENV production
 WORKDIR /usr/src/app

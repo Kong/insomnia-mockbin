@@ -86,7 +86,7 @@ jobs:
             registry-1.docker.io:443
             registry.npmjs.org:443
             public.ecr.aws:443
-            d2glxqk2uabbnd.cloudfront.net:443
+            *.cloudfront.net:443
 
       - name: Checkout repository
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0

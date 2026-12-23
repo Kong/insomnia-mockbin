@@ -84,8 +84,10 @@ jobs:
             github.com:443
             production.cloudfront.docker.com:443
             registry-1.docker.io:443
-            registry.npmjs.org:443           
-    
+            registry.npmjs.org:443
+            public.ecr.aws:443
+            *.cloudfront.net:443
+
       - name: Checkout repository
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
@@ -383,11 +385,6 @@ jobs:
           name: ${{ env.DOCKER_OCI_ARCHIVE }}
           path: ${{ github.workspace }}
 
-      - name: Load OCI docker TAR artifact
-        run: |
-          docker load -i ${{ github.workspace }}/${{ env.DOCKER_OCI_ARCHIVE }}.tar
-          docker image ls
-
       # Login against a Docker registry except on PR
       # https://github.com/docker/login-action
       - name: Log into image registry ${{ env.REGISTRY }}
@@ -397,16 +394,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Setup regctl to push the OCI archive and to parse the image digest
+      - name: Install regctl
+        uses: regclient/actions/regctl-installer@ce5fd131e371ffcdd7508b478cb223b3511a9183 # main
+
+      # Import the archive directly to the registry. This keeps the exact layer
+      # blobs and digests from the build (docker load + docker push caused
+      # "unknown blob" errors).
       - name: Push images to registry
         id: publish_images
         run: |
-          for tag in ${IMAGE_TAGS//,/ }; do \
-            docker push $tag; \
+          for tag in ${IMAGE_TAGS//,/ }; do
+            regctl image import "$tag" "${{ github.workspace }}/${{ env.DOCKER_OCI_ARCHIVE }}.tar"
           done
-
-      # Setup regctl to parse platform specific image digest from image manifest
-      - name: Install regctl
-        uses: regclient/actions/regctl-installer@ce5fd131e371ffcdd7508b478cb223b3511a9183 # main
 
       # The image manifest digest/sha is generated only after the image is published to registry
       - name: Parse architecture specific digest from image manifest
@@ -443,7 +443,7 @@ jobs:
           # signature_registry: ${{ env.NOTARY_REPOSITORY }}
 
   # See https://github.com/slsa-framework/slsa-github-generator/tree/main/internal/builders/container
-  
+
   release-images-provenance:
     needs: ["check", "build-images", "scan-images", "release-images"]
     if: ${{ github.ref_type == 'tag' || (github.event_name == 'push' && github.ref_name == 'master') }}

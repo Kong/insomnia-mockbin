@@ -38,4 +38,4 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - uses: Kong/public-shared-actions/security-actions/semgrep@a18abf762d6e2444bcbfd20de70451ea1e3bc1b1 # v4.0.1
+      - uses: Kong/public-shared-actions/security-actions/semgrep@916a6f6221b7eab6f5ae53d061274d588c965ae6 # v4.0.4

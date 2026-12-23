@@ -201,7 +201,7 @@ jobs:
       - name: Scan the docker OCI Tar ball
         id: sbom_action_amd64
         continue-on-error: true
-        uses: Kong/public-shared-actions/security-actions/scan-docker-image@29dd57c7c19389e07390c1c9fe83aef6ff0c424a # v6.1.0
+        uses: Kong/public-shared-actions/security-actions/scan-docker-image@a92df3beb1e69e27d86be56346488f15fecaf0de # v6.1.1
         with:
           asset_prefix: image-${{ env.IMAGE_NAME }}-amd64
           image: ${{ env.DOCKER_OCI_ARCHIVE }}.tar

@@ -103,6 +103,18 @@ MOCKBIN_MAX_BODY_BYTES=20971520
 
 The response body of a mock (`content.text`) has its own, fixed limit: 1,000,000 characters, the longest body Mockbin can serve.
 
+### Dynamic mock responses
+
+`MOCKBIN_DYNAMIC_MOCK_ENABLED` controls whether the response body of a mock is rendered as a template:
+
+| `MOCKBIN_DYNAMIC_MOCK_ENABLED` | Result |
+| --- | --- |
+| `true` | Templates are rendered |
+| `false` | The body is returned as-is, templates included |
+| unset or empty | Off when `MOCKBIN_IS_CLOUD_MOCK=true` (the cloud mock service), on otherwise (self-hosted) |
+
+Any other value is ignored with a warning, and the default applies. The value is read once at startup, so restart Mockbin after changing it; the startup log shows the value in effect as `dynamicMockEnabled`.
+
 ### Deployment
 
 See [https://developer.konghq.com/insomnia/mock-servers/](https://developer.konghq.com/insomnia/mock-servers/) for the available options for deploying mockbin.

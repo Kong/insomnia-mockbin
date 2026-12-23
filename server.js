@@ -1,6 +1,7 @@
 const app = require("./src");
 const bodyParser = require("./lib/middleware/body-parser");
 const dotenv = require("dotenv");
+const { isDynamicMockEnabled } = require("./lib/utils");
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ const options = {
 		process.env.MOCKBIN_MAX_BODY_BYTES,
 	),
 	nodeEnv: process.env.NODE_ENV,
+	dynamicMockEnabled: isDynamicMockEnabled(),
 };
 
 // Node runs as PID 1 in the container; the kernel only delivers signals to

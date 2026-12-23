@@ -59,6 +59,58 @@ describe("Utils", () => {
 		});
 	});
 
+	describe("isDynamicMockEnabled", () => {
+		const { isDynamicMockEnabled } = utils;
+
+		it("is on for self-hosted mocks by default", () => {
+			isDynamicMockEnabled({}).should.be.true();
+			isDynamicMockEnabled({ MOCKBIN_IS_CLOUD_MOCK: "false" }).should.be.true();
+		});
+
+		it("is off for cloud mocks by default", () => {
+			isDynamicMockEnabled({ MOCKBIN_IS_CLOUD_MOCK: "true" }).should.be.false();
+			isDynamicMockEnabled({
+				MOCKBIN_IS_CLOUD_MOCK: "true",
+				MOCKBIN_DYNAMIC_MOCK_ENABLED: "",
+			}).should.be.false();
+		});
+
+		it("can be turned on for cloud mocks", () => {
+			isDynamicMockEnabled({
+				MOCKBIN_IS_CLOUD_MOCK: "true",
+				MOCKBIN_DYNAMIC_MOCK_ENABLED: "true",
+			}).should.be.true();
+			isDynamicMockEnabled({
+				MOCKBIN_IS_CLOUD_MOCK: "true",
+				MOCKBIN_DYNAMIC_MOCK_ENABLED: " TRUE ",
+			}).should.be.true();
+		});
+
+		it("can be turned off for self-hosted mocks", () => {
+			isDynamicMockEnabled({
+				MOCKBIN_DYNAMIC_MOCK_ENABLED: "false",
+			}).should.be.false();
+		});
+
+		it("ignores an invalid value and uses the default", () => {
+			const warn = console.warn;
+			const warnings = [];
+			console.warn = (message) => warnings.push(message);
+			try {
+				isDynamicMockEnabled({
+					MOCKBIN_IS_CLOUD_MOCK: "true",
+					MOCKBIN_DYNAMIC_MOCK_ENABLED: "yes",
+				}).should.be.false();
+				isDynamicMockEnabled({
+					MOCKBIN_DYNAMIC_MOCK_ENABLED: "1",
+				}).should.be.true();
+			} finally {
+				console.warn = warn;
+			}
+			warnings.length.should.equal(2);
+		});
+	});
+
 	describe("getReqHeaderSize", () => {
 		it("should calculate header size", (done) => {
 			const result = utils.getReqHeaderSize(fixture);

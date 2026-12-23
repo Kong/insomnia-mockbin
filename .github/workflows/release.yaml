@@ -429,7 +429,7 @@ jobs:
       - name: Sign images
         id: sign_images
         if: ${{ steps.image_manifest_metadata.outputs.sha != '' }}
-        uses: Kong/public-shared-actions/security-actions/sign-docker-image@7040193cacd1787991b11b6b2ddb0a9719cbb533 # v5.0.3
+        uses: Kong/public-shared-actions/security-actions/sign-docker-image@eb651af2c2f7ed987a3a8176d0ac32172e1d50e4 # v5.1.0
         with:
           image_digest: ${{ steps.image_manifest_metadata.outputs.sha }}
           tags: ${{ env.IMAGE_TAGS }}

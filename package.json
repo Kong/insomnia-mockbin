@@ -44,8 +44,8 @@
 		"clean": "git clean -fdX"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^1.8.3",
-		"mocha": "^10.2.0",
+		"@biomejs/biome": "^1.9.4",
+		"mocha": "^10.8.2",
 		"should": "^13.2.3"
 	},
 	"dependencies": {
@@ -54,19 +54,19 @@
 		"ajv": "^8.20.0",
 		"ajv-formats": "^3.0.1",
 		"compression": "^1.8.2",
-		"content-type": "^1.0.4",
+		"content-type": "^1.0.5",
 		"cookie-parser": "^1.4.7",
-		"debug": "^4.3.4",
-		"dotenv": "^16.4.0",
+		"debug": "^4.4.3",
+		"dotenv": "^16.6.1",
 		"express": "^4.22.3",
 		"har-validator": "^5.1.5",
 		"jstransformer-marked": "^1.4.0",
-		"liquidjs": "^10.28.0",
+		"liquidjs": "^10.31.0",
 		"method-override": "^3.0.0",
 		"morgan": "^1.12.1",
-		"pug": "^3.0.3",
-		"redis": "^4.6.12",
-		"xmlbuilder": "^15.0.0",
+		"pug": "^3.0.4",
+		"redis": "^4.7.1",
+		"xmlbuilder": "^15.1.1",
 		"yamljs": "^0.3.0"
 	}
 }

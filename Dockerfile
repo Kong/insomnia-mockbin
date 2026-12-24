@@ -7,7 +7,7 @@ COPY . .
 RUN npm ci --omit=dev --ignore-scripts
 
 # Runtime stage: distroless Node 26, no npm and no shell.
-FROM public.ecr.aws/t3d5i9m2/konnect-public-base-node-distroless:26@sha256:03d7fc307a39e6f6ce52591db89c7f1f0378ba0b4bd48bb8af5bbf1a4c132768
+FROM public.ecr.aws/t3d5i9m2/konnect-public-base-node-distroless:26@sha256:9b86e9edac6ae1421aee4e9208f12352bc8e655453ff63331d4fdc9bca92418c
 ENV NODE_ENV=production
 ENV MOCKBIN_REDIS=redis://redis:6379
 
